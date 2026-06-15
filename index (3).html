@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Le Parcours · Logiadapt'</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2A52; --mint:#9FDDD0; --rasp:#E61A5C;
+  --mint-pale:#EAF6F2; --grey-pale:#EDEEF2; --blue-grey:#B8C8DC; --lav-pale:#ECEAF6;
+  --paper:#FBFBF8; --road:#EAD9B8; --road-line:#C9AE7E; --grass:#EAF4EE;
+  --ink:#0F2A52; --muted:#6B7A90;
+  --disp:'Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --shadow:0 6px 0 rgba(15,42,82,.12), 0 10px 24px rgba(15,42,82,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);font-family:var(--body);color:var(--ink)}
+button{font-family:var(--body);cursor:pointer;border:none;background:none}
+h1,h2,h3,.disp{font-family:var(--disp)}
+
+/* ---------- START SCREEN ---------- */
+#start{position:absolute;inset:0;overflow:auto;background:
+  radial-gradient(900px 500px at 80% -10%, var(--mint-pale), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, var(--lav-pale), transparent 60%),
+  var(--paper);}
+.wrap{max-width:880px;margin:0 auto;padding:30px 22px 120px}
+.brandrow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logomark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;box-shadow:var(--shadow)}
+.logomark span{color:var(--mint);font-family:var(--disp);font-weight:800;font-size:24px;line-height:1}
+.brandrow b{font-family:var(--disp);font-size:20px;letter-spacing:.2px}
+.brandrow b i{color:var(--rasp);font-style:normal}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.02;margin:14px 0 6px;font-weight:800}
+.lede{color:var(--muted);font-size:17px;max-width:60ch;margin:0 0 22px;font-weight:600}
+.card{background:#fff;border:2px solid var(--grey-pale);border-radius:22px;padding:20px 20px 22px;margin:16px 0;box-shadow:0 2px 0 var(--grey-pale)}
+.card h3{margin:0 0 4px;font-size:19px}
+.card .hint{color:var(--muted);font-size:13.5px;margin:0 0 14px;font-weight:600}
+.avatars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.av{border:2.5px solid var(--grey-pale);border-radius:18px;padding:12px 8px 10px;text-align:center;background:var(--paper);transition:.15s;font-weight:700}
+.av svg{display:block;margin:0 auto 6px}
+.av small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.av:hover{border-color:var(--blue-grey)}
+.av.sel{border-color:var(--rasp);background:#fff;box-shadow:0 0 0 4px rgba(230,26,92,.12)}
+.field{margin:0 0 14px}
+.field>label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],select{width:100%;padding:12px 14px;border:2px solid var(--grey-pale);border-radius:13px;font-size:15px;font-family:var(--body);font-weight:600;background:#fff;color:var(--ink)}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--mint)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:9px 15px;border-radius:999px;border:2px solid var(--grey-pale);background:#fff;font-weight:700;font-size:14px;color:var(--ink)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.agewrap{display:flex;align-items:center;gap:14px}
+.agewrap input{flex:1}
+.agewrap b{font-family:var(--disp);font-size:22px;min-width:64px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{padding:9px 14px;border-radius:999px;border:2px solid var(--grey-pale);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.chip.star.on{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.warn{display:inline-block;font-size:11px;font-weight:800;color:#B8860B;background:#FFF6DC;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.go{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(255,255,255,.9) 30%,#fff);display:flex;justify-content:center}
+.btn-primary{background:var(--rasp);color:#fff;font-family:var(--disp);font-weight:800;font-size:18px;padding:15px 40px;border-radius:16px;box-shadow:0 5px 0 #b0144a, 0 10px 22px rgba(230,26,92,.3);transition:transform .08s}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 #b0144a}
+.errmsg{color:var(--rasp);font-weight:800;font-size:13.5px;margin-top:8px;min-height:18px}
+
+/* ---------- GAME ---------- */
+#game{position:absolute;inset:0;display:none;flex-direction:column;background:var(--grass)}
+#map{position:relative;flex:1;overflow:hidden;cursor:grab;background:
+  radial-gradient(circle at 20% 20%, #fff 0 1px, transparent 1px) 0 0/26px 26px,
+  var(--grass)}
+#map.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#board{display:block}
+#overlay{position:absolute;inset:0;pointer-events:none}
+
+/* HUD top */
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px;pointer-events:none;z-index:6}
+.hud>*{pointer-events:auto}
+.panel{background:#fff;border:2px solid var(--grey-pale);border-radius:16px;box-shadow:var(--shadow)}
+.statbox{padding:9px 14px;max-width:62vw}
+.statbox .who{font-family:var(--disp);font-weight:800;font-size:15px;line-height:1.05}
+.statbox .meta{color:var(--muted);font-size:11.5px;font-weight:700;margin-top:2px}
+.timebox{padding:9px 14px;text-align:right}
+.timebox small{display:block;color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.timebox b{font-family:var(--disp);font-size:20px;color:var(--navy)}
+.topbtns{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+.iconbtn{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:#fff;border:2px solid var(--grey-pale);box-shadow:0 3px 0 var(--grey-pale)}
+.iconbtn:active{transform:translateY(2px);box-shadow:none}
+
+/* progress bar */
+.progwrap{position:absolute;left:50%;transform:translateX(-50%);top:64px;z-index:6;background:#fff;border:2px solid var(--grey-pale);border-radius:999px;padding:5px 7px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.progbar{width:min(46vw,300px);height:9px;background:var(--grey-pale);border-radius:999px;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--navy));transition:width .4s}
+.progwrap b{font-family:var(--disp);font-size:12.5px;color:var(--muted)}
+
+/* bottom controls */
+.controls{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 14px calc(16px + env(safe-area-inset-bottom));z-index:6;pointer-events:none}
+.controls>*{pointer-events:auto}
+.navbtn{width:66px;height:66px;border-radius:22px;display:grid;place-items:center;font-size:30px;color:#fff;background:var(--navy);box-shadow:0 5px 0 #08182f,0 10px 20px rgba(15,42,82,.3);font-family:var(--disp)}
+.navbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #08182f}
+.navbtn[disabled]{background:var(--blue-grey);box-shadow:0 5px 0 #95a8c0;opacity:.65}
+.navbtn.next{background:var(--rasp);box-shadow:0 5px 0 #b0144a,0 10px 20px rgba(230,26,92,.3)}
+.navbtn.next:active{box-shadow:0 2px 0 #b0144a}
+.zoomcol{position:absolute;right:14px;bottom:96px;display:flex;flex-direction:column;gap:8px;z-index:6}
+
+/* speech bubbles overlay */
+.bubble{position:absolute;max-width:300px;pointer-events:auto;z-index:7;animation:pop .25s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.bubble .box{position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:20px;padding:13px 15px;box-shadow:var(--shadow);font-weight:700;font-size:15px;line-height:1.3}
+.bubble.ask .box{border-color:var(--navy)}
+.bubble.me .box{border-color:var(--rasp)}
+.bubble .tag{display:flex;align-items:center;gap:7px;font-family:var(--disp);font-weight:800;font-size:12.5px;margin-bottom:6px;color:var(--navy)}
+.bubble.me .tag{color:var(--rasp)}
+.bubble .tag .dot{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:13px}
+.tail{position:absolute;width:18px;height:18px;background:#fff;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:rotate(45deg)}
+.bubble.me .tail{border-color:var(--rasp)}
+.answers{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.answers button{text-align:left;padding:11px 13px;border-radius:13px;border:2px solid var(--grey-pale);background:var(--paper);font-weight:800;font-size:14px;color:var(--ink);transition:.12s;position:relative}
+.answers button:hover{border-color:var(--mint)}
+.answers button .sug{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:800;color:#fff;background:var(--mint);color:var(--navy);border-radius:6px;padding:2px 6px}
+.answers button .br{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:2px}
+.cont{margin-top:10px;display:flex;justify-content:flex-end}
+.cont button{background:var(--navy);color:#fff;font-family:var(--disp);font-weight:800;padding:9px 18px;border-radius:12px}
+
+/* generic overlay modals (pause / churn / end / menu) */
+.modal{position:absolute;inset:0;background:rgba(15,42,82,.45);display:none;place-items:center;z-index:20;padding:20px;backdrop-filter:blur(2px)}
+.modal.show{display:grid}
+.sheet{background:#fff;border-radius:26px;max-width:440px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(15,42,82,.4);text-align:center;animation:pop .3s cubic-bezier(.2,1.4,.5,1)}
+.sheet .emoji{font-size:52px}
+.sheet h2{font-size:26px;margin:8px 0 6px}
+.sheet p{color:var(--muted);font-weight:700;font-size:15px;margin:0 0 18px}
+.sheet .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
+.sheet .stat{background:var(--mint-pale);border-radius:14px;padding:10px 16px;min-width:90px}
+.sheet .stat b{display:block;font-family:var(--disp);font-size:21px}
+.sheet .stat small{color:var(--muted);font-weight:700;font-size:11px}
+.sheet .actions{display:flex;flex-direction:column;gap:9px}
+.sheet button{padding:13px;border-radius:14px;font-family:var(--disp);font-weight:800;font-size:16px}
+.b-rasp{background:var(--rasp);color:#fff;box-shadow:0 4px 0 #b0144a}
+.b-navy{background:var(--navy);color:#fff;box-shadow:0 4px 0 #08182f}
+.b-ghost{background:var(--paper);color:var(--ink);border:2px solid var(--grey-pale)!important}
+.menu-list{display:flex;flex-direction:column;gap:9px;text-align:left}
+.menu-list button{display:flex;align-items:center;gap:10px;justify-content:flex-start;font-family:var(--body);font-weight:800;font-size:15px;padding:13px 16px;border-radius:14px;background:var(--paper);border:2px solid var(--grey-pale)!important;color:var(--ink)}
+.menu-list button .ic{font-size:20px}
+
+.toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:8;box-shadow:var(--shadow);opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;bottom:114px}
+
+.npc-fig{transform-box:fill-box;transform-origin:50% 82%}
+@keyframes npcArrive{
+  0%{opacity:0;transform:translate(-16px,20px) scale(.35)}
+  55%{opacity:1;transform:translate(2px,-3px) scale(1.12)}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+.npc-fig.arrive{animation:npcArrive .55s cubic-bezier(.34,1.56,.64,1) both}
+
+@media (max-width:520px){
+  .row2{grid-template-columns:1fr}
+  .statbox{max-width:54vw}
+  .navbtn{width:60px;height:60px}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== START SCREEN ===================== -->
+<section id="start">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logomark"><span>L</span></div>
+      <b>Logiadapt<i>'</i></b>
+    </div>
+    <h1>Dans la peau d'un bénéficiaire.</h1>
+    <p class="lede">Vivez, étape par étape, le parcours d'un dossier d'adaptation du logement avec MaPrimeAdapt'. Choisissez votre personnage et les particularités de son dossier — chaque choix ouvre un chemin différent sur la carte.</p>
+
+    <div class="card">
+      <h3>1 · Votre personnage</h3>
+      <p class="hint">Quelques modèles au choix. L'apparence est cosmétique, c'est le dossier qui change tout.</p>
+      <div class="avatars" id="avatars"></div>
+    </div>
+
+    <div class="card">
+      <h3>2 · Identité</h3>
+      <div class="row2">
+        <div class="field"><label>Prénom</label><input type="text" id="firstname" placeholder="Gisèle" autocomplete="off"></div>
+        <div class="field"><label>Nom</label><input type="text" id="lastname" placeholder="Moreau" autocomplete="off"></div>
+      </div>
+      <div class="field"><label>Sexe</label>
+        <div class="seg" id="sex">
+          <button data-v="F">Femme</button><button data-v="M">Homme</button><button data-v="A">Autre</button>
+        </div>
+      </div>
+      <div class="field"><label>Âge</label>
+        <div class="agewrap"><input type="range" id="age" min="60" max="99" value="74"><b id="ageval">74 ans</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3 · Le dossier</h3>
+      <p class="hint">Ces éléments déterminent les bifurcations du parcours.</p>
+      <div class="field"><label>Type d'occupation</label>
+        <select id="occ"></select>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Comment a-t-il connu Logiadapt' ?</label>
+          <select id="source">
+            <option value="Internet">Internet</option>
+            <option value="Artisan">Un artisan</option>
+            <option value="Bouche à oreille">Bouche à oreille</option>
+            <option value="ANAH">Plateforme ANAH</option>
+          </select>
+        </div>
+        <div class="field"><label>Département</label>
+          <select id="dept"></select>
+        </div>
+      </div>
+      <div class="field"><label>Travaux envisagés</label>
+        <div class="chips" id="works"></div>
+      </div>
+    </div>
+
+    <div class="errmsg" id="err"></div>
+  </div>
+  <div class="go"><button class="btn-primary" id="launch">▶  Lancer le parcours</button></div>
+</section>
+
+<!-- ===================== GAME ===================== -->
+<section id="game">
+  <div id="map">
+    <div id="world"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div id="overlay"></div>
+
+    <div class="hud">
+      <div class="panel statbox">
+        <div class="who" id="hudname">—</div>
+        <div class="meta" id="hudmeta">—</div>
+      </div>
+      <div>
+        <div class="panel timebox"><small>Temps écoulé</small><b id="hudtime">0 j</b></div>
+        <div class="topbtns">
+          <button class="iconbtn" id="btn-pause" title="Mettre le dossier en pause">⏸</button>
+          <button class="iconbtn" id="btn-menu" title="Menu">⋯</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="progwrap"><div class="progbar"><i id="progfill"></i></div><b id="progtxt">0%</b></div>
+
+    <div class="zoomcol">
+      <button class="iconbtn" id="zin">＋</button>
+      <button class="iconbtn" id="zout">－</button>
+      <button class="iconbtn" id="zfit" title="Vue d'ensemble">⤢</button>
+    </div>
+
+    <div class="controls">
+      <button class="navbtn" id="prev" title="Reculer">◀</button>
+      <button class="navbtn next" id="next" title="Avancer">▶</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- modals -->
+  <div class="modal" id="m-pause"><div class="sheet">
+    <div class="emoji">⏸️</div><h2>Dossier en pause</h2>
+    <p id="pause-txt">Le bénéficiaire souhaite mettre son projet en pause. Le dossier passe en phase <b>250</b> ; il reprendra quand vous le déciderez.</p>
+    <div class="actions"><button class="b-navy" id="resume">Reprendre le dossier (252)</button></div>
+  </div></div>
+
+  <div class="modal" id="m-menu"><div class="sheet">
+    <div class="emoji">🗺️</div><h2>Menu</h2>
+    <div class="menu-list">
+      <button id="mm-fit"><span class="ic">⤢</span> Vue d'ensemble de la carte</button>
+      <button id="mm-pause"><span class="ic">⏸️</span> Mettre le dossier en pause</button>
+      <button id="mm-churn"><span class="ic">🚪</span> Abandonner le dossier (churn)</button>
+      <button id="mm-restart"><span class="ic">↺</span> Recommencer un nouveau dossier</button>
+      <button class="b-navy" id="mm-close" style="margin-top:4px">Fermer</button>
+    </div>
+  </div></div>
+
+  <div class="modal" id="m-churn"><div class="sheet">
+    <div class="emoji">🛑</div><h2>Arrêter le dossier ?</h2>
+    <p>Le bénéficiaire ne souhaite plus poursuivre. Le dossier partira en traitement de churn (phases 235 → 240) et sera clôturé.</p>
+    <div class="actions">
+      <button class="b-rasp" id="churn-yes">Oui, abandonner</button>
+      <button class="b-ghost" id="churn-no">Continuer le parcours</button>
+    </div>
+  </div></div>
+
+  <div class="modal" id="m-end"><div class="sheet" id="end-sheet"></div></div>
+</section>
+
+<script>
+/* ============================================================
+   DONNÉES
+   ============================================================ */
+
+// Délai d'instruction & exigence par département (extrait du CSV instructeurs)
+// m = délai médian d'instruction en mois ; e = exigence (1 ok / 2 carré / 3 irréprochable)
+const DEPT = {"01":{"n":"Ain","m":1.5,"e":1},"02":{"n":"Aisne","m":5,"e":1},"03":{"n":"Allier","m":4,"e":1},"04":{"n":"Alpes-de-Haute-Provence","m":2,"e":1},"05":{"n":"Hautes-Alpes","m":2.5,"e":1},"06":{"n":"Alpes-Maritimes","m":1.5,"e":3},"07":{"n":"Ardèche","m":10,"e":1},"10":{"n":"Aube","m":1,"e":2},"13":{"n":"Bouches-du-Rhône","m":4,"e":1},"14":{"n":"Calvados","m":2,"e":1},"15":{"n":"Cantal","m":0.5,"e":1},"16":{"n":"Charente","m":1,"e":1},"17":{"n":"Charente-Maritime","m":0.5,"e":1},"18":{"n":"Cher","m":2.5,"e":1},"19":{"n":"Corrèze","m":1,"e":2},"21":{"n":"Côte-d'Or","m":4,"e":1},"23":{"n":"Creuse","m":2.5,"e":1},"25":{"n":"Doubs","m":3,"e":2},"26":{"n":"Drôme","m":6.5,"e":1},"27":{"n":"Eure","m":3,"e":0},"28":{"n":"Eure-et-Loir","m":4.5,"e":1},"31":{"n":"Haute-Garonne","m":4,"e":3},"33":{"n":"Gironde","m":10,"e":3},"34":{"n":"Hérault","m":3,"e":0},"36":{"n":"Indre","m":3,"e":1},"37":{"n":"Indre-et-Loire","m":6,"e":0},"38":{"n":"Isère","m":4.5,"e":1},"39":{"n":"Jura","m":1,"e":0},"41":{"n":"Loir-et-Cher","m":4.5,"e":1},"42":{"n":"Loire","m":4.5,"e":1},"44":{"n":"Loire-Atlantique","m":5.5,"e":2},"45":{"n":"Loiret","m":2,"e":3},"46":{"n":"Lot","m":4,"e":0},"49":{"n":"Maine-et-Loire","m":6,"e":3},"50":{"n":"Manche","m":1.5,"e":0},"51":{"n":"Marne","m":1.5,"e":1},"52":{"n":"Haute-Marne","m":0.5,"e":1},"53":{"n":"Mayenne","m":1,"e":0},"54":{"n":"Meurthe-et-Moselle","m":4.5,"e":0},"55":{"n":"Meuse","m":1,"e":1},"57":{"n":"Moselle","m":3,"e":3},"58":{"n":"Nièvre","m":3,"e":1},"59":{"n":"Nord","m":5,"e":2},"60":{"n":"Oise","m":10,"e":1},"63":{"n":"Puy-de-Dôme","m":1.5,"e":1},"68":{"n":"Haut-Rhin","m":8,"e":0},"69":{"n":"Rhône","m":0.5,"e":3},"70":{"n":"Haute-Saône","m":1,"e":1},"71":{"n":"Saône-et-Loire","m":7.5,"e":1},"72":{"n":"Sarthe","m":2,"e":0},"73":{"n":"Savoie","m":1,"e":1},"75":{"n":"Paris","m":1.5,"e":0},"76":{"n":"Seine-Maritime","m":3,"e":1},"77":{"n":"Seine-et-Marne","m":3.5,"e":2},"78":{"n":"Yvelines","m":2.5,"e":1},"79":{"n":"Deux-Sèvres","m":4.5,"e":3},"82":{"n":"Tarn-et-Garonne","m":3.5,"e":0},"83":{"n":"Var","m":10,"e":1},"84":{"n":"Vaucluse","m":1.5,"e":1},"86":{"n":"Vienne","m":5,"e":1},"88":{"n":"Vosges","m":4.5,"e":3},"89":{"n":"Yonne","m":1.5,"e":1},"90":{"n":"Territoire de Belfort","m":1.5,"e":1},"91":{"n":"Essonne","m":2,"e":1},"92":{"n":"Hauts-de-Seine","m":3,"e":1},"93":{"n":"Seine-Saint-Denis","m":5,"e":2},"94":{"n":"Val-de-Marne","m":4,"e":2},"95":{"n":"Val-d'Oise","m":6,"e":2}};
+const DEPT_FALLBACK={n:"votre département",m:3,e:1}; // médiane nationale ~3 mois
+
+const OCCUPATIONS=[
+  {v:"Propriétaire occupant"},{v:"Locataire (logement privé)"},{v:"Indivisaire (indivision)"},
+  {v:"Usufruitier"},{v:"Droit d'usage et d'habitation"},{v:"Viager"},
+  {v:"Hébergé à titre gratuit",warn:true},{v:"SCI",warn:true}
+];
+const WORKS=[
+  {v:"Baignoire → Douche sécurisée"},{v:"Douche → Douche sécurisée"},{v:"Salle de bain complète"},
+  {v:"Toilettes"},{v:"Cuisine"},{v:"Monte-escaliers",star:true},
+  {v:"Main courante & garde-corps"},{v:"Rampe d'accès"},{v:"Ascenseur"},
+  {v:"Volet roulant"},{v:"Autre"}
+];
+
+// Modèles de personnages (top-down). hair/cloth/acc cosmétiques.
+const LOOKS=[
+  {id:"gisele",name:"Gisèle",sub:"chignon & écharpe",skin:"#F1C7A6",hair:"#E8E6E2",cloth:"#9FDDD0",acc:"scarf",accColor:"#E61A5C"},
+  {id:"marcel",name:"Marcel",sub:"casquette & canne",skin:"#E5B48E",hair:"#C9CBD0",cloth:"#3F5C82",acc:"cap",accColor:"#0F2A52"},
+  {id:"henriette",name:"Henriette",sub:"lunettes",skin:"#C98C63",hair:"#BFC2C8",cloth:"#C9A0DC",acc:"glasses",accColor:"#0F2A52"},
+  {id:"raymond",name:"Raymond",sub:"béret",skin:"#F1C7A6",hair:"#D8DADF",cloth:"#E6A23C",acc:"beret",accColor:"#0F2A52"}
+];
+
+/* ---- LE PARCOURS (graphe de phases, fidèle au process) ----
+   kind:'node'  -> une case
+   kind:'fork'  -> une intersection avec question + 2 chemins qui se séparent
+   delay en jours (estimations indicatives ; 'anah' = délai réel du département)
+*/
+const STAGES=[
+ {kind:'node',id:'start',phase:'01',title:"Restitution & lancement",delay:0,npc:'logiadapt',
+   msg:"Bonjour ! Je suis votre référent Logiadapt'. Votre service d'accompagnement est lancé. On s'occupe de tout, je vous explique chaque étape."},
+ {kind:'node',id:'point',phase:'038–040',title:"Point projet & éligibilité",delay:3,npc:'logiadapt',
+   msg:"Je confirme votre éligibilité et je réponds à vos questions. Un ergothérapeute va bientôt vous contacter."},
+
+ {kind:'fork',id:'forkA',phase:'40',npc:'logiadapt',
+   question:"Pour que les instructeurs puissent étudier le dossier, il faut un compte sur la plateforme ANAH. En avez-vous déjà un ?",
+   options:[
+     {key:'no',label:"Non, je n'ai pas de compte",branch:"00 → 10 · Compte créé par Logiadapt'",
+       nodes:[{id:'a_create',phase:'40 · 00→10',title:"Création du compte ANAH",delay:5,npc:'logiadapt',
+         msg:"Pas de souci, nous créons votre compte ANAH et nous devenons votre mandataire."}]},
+     {key:'yes',label:"Oui, j'ai déjà un compte",branch:"05 → 40 · Logiadapt' désigné mandataire",
+       nodes:[{id:'a_mandate',phase:'40 · 05→40',title:"Désignation du mandataire",delay:7,npc:'instructeur',
+         msg:"Compte existant détecté. Vous devez désigner Logiadapt' comme mandataire pour qu'ils gèrent le dossier."}]},
+   ]},
+
+ {kind:'node',id:'ergo_search',phase:'050',title:"Recherche d'un ergothérapeute",delay:7,npc:'logiadapt',
+   msg:"Je cherche un ergothérapeute disponible sur votre secteur. Dès qu'il se positionne, il vous appelle."},
+ {kind:'node',id:'ergo_pos',phase:'055',title:"Ergo positionné",delay:5,npc:'ergo',
+   msg:"Bonjour, je suis l'ergothérapeute en charge de votre dossier. Convenons d'un rendez-vous à votre domicile."},
+ {kind:'node',id:'ergo_visit',phase:'060–067',title:"Visite & compte-rendu (DAL)",delay:10,npc:'ergo',
+   msg:"Visite faite ! Je rédige le DAL (diagnostic) avec mes préconisations et je l'envoie à Logiadapt'."},
+ {kind:'node',id:'besoin',phase:'068',title:"Définition du besoin",delay:3,npc:'logiadapt',
+   msg:"On valide ensemble les préconisations de l'ergo et les travaux que vous souhaitez réaliser."},
+
+ {kind:'fork',id:'forkC',phase:'070',npc:'logiadapt',
+   question:"Avez-vous déjà un devis d'artisan pour ces travaux ?",
+   suggest:(s)=> s.source==='Artisan' ? 'yes':'no',
+   suggestNote:"Souvent le cas quand on vient d'un artisan",
+   options:[
+     {key:'yes',label:"Oui, j'ai déjà un devis",branch:"Passage direct à la comparaison (devis fourni)",
+       nodes:[{id:'c_have',phase:'090',title:"Devis déjà fourni",delay:2,npc:'logiadapt',
+         msg:"Parfait, on récupère votre devis directement. On gagne du temps sur la recherche d'artisan."}]},
+     {key:'no',label:"Non, pas encore",branch:"Recherche d'artisan & devis",
+       nodes:[
+         {id:'c_art',phase:'070–075',title:"Identifier l'artisan & visite",delay:14,npc:'artisan',
+           msg:"Je suis l'artisan, j'ai reçu votre demande. Je passe chez vous pour estimer les travaux."},
+         {id:'c_devis',phase:'080',title:"Obtenir le devis",delay:10,npc:'artisan',
+           msg:"Voici le devis. Logiadapt' va le comparer aux préconisations de l'ergo."}
+       ]},
+   ]},
+
+ {kind:'node',id:'compare',phase:'090–100',title:"Comparaison & mise en concurrence",delay:10,npc:'logiadapt',
+   skipIf:(s)=> s.monte, skipNote:"Raccourci monte-escaliers : DAL simple, pas de mise en concurrence",
+   msg:"On vérifie que le devis correspond bien au compte-rendu de l'ergo, et on recueille les retours."},
+ {kind:'node',id:'pf_prev',phase:'110',title:"Plan de financement prévisionnel",delay:5,npc:'logiadapt',sign:true,
+   msg:"Voici votre plan de financement prévisionnel : il détaille les aides. Une signature est nécessaire."},
+ {kind:'node',id:'rac',phase:'115',title:"Validation du reste à charge",delay:5,npc:'logiadapt',sign:true,
+   msg:"On valide ensemble le reste à charge (RAC) : la part qui restera à votre charge après les aides."},
+ {kind:'node',id:'sel',phase:'120',title:"Remplir le projet sur le SEL",delay:3,npc:'logiadapt',
+   msg:"Je saisis votre projet sur le SEL, le portail des instructeurs."},
+ {kind:'node',id:'valide',phase:'130',title:"Valider le dossier",delay:3,npc:'logiadapt',exigeant:true,
+   msg:"Dernière relecture avant dépôt : on s'assure que tout est carré."},
+ {kind:'node',id:'depot',phase:'150–155',title:"Déposer le dossier",delay:2,npc:'logiadapt',
+   msg:"Dossier déposé et validé par le mandataire. Place à l'instruction par l'ANAH."},
+ {kind:'node',id:'anah',phase:'160',title:"Instruction ANAH",delay:'anah',npc:'instructeur',wait:true,
+   msg:"Je suis l'instructeur. J'étudie votre dossier. Le délai dépend du département — patientez."},
+ {kind:'node',id:'octroi',phase:'165',title:"Notification d'octroi",delay:0,npc:'instructeur',happy:true,
+   msg:"Bonne nouvelle : votre subvention est accordée ! Vous recevez le montant exact qui vous sera versé."},
+
+ {kind:'fork',id:'forkE',phase:'167',npc:'logiadapt',
+   question:"Avant de payer l'artisan : pouvez-vous avancer le coût des travaux ?",
+   options:[
+     {key:'yes',label:"Oui, je peux avancer",branch:"Pas de demande d'avance",nodes:[]},
+     {key:'no',label:"Non, j'ai besoin d'une avance",branch:"Demande d'avance (170 → 180)",
+       nodes:[{id:'e_adv',phase:'170–180',title:"Demande & obtention de l'avance",delay:30,npc:'instructeur',
+         msg:"Vous pouvez demander une avance de l'aide. Comptez quelques semaines pour la recevoir."}]},
+   ]},
+
+ {kind:'node',id:'datefin',phase:'190',title:"Définir la date de fin des travaux",delay:3,npc:'artisan',
+   msg:"On planifie : donnez-moi une date estimative de fin de travaux."},
+ {kind:'node',id:'travaux',phase:'195',title:"Travaux en cours",delay:21,npc:'artisan',works:true,
+   msg:"Les travaux sont en cours… et bientôt terminés !"},
+ {kind:'node',id:'facture',phase:'200',title:"Facture des travaux",delay:5,npc:'artisan',
+   msg:"Travaux finis 🎉 Voici la facture, je la transmets à Logiadapt'."},
+ {kind:'node',id:'pf_def',phase:'205',title:"Plan de financement définitif",delay:5,npc:'logiadapt',sign:true,
+   msg:"On signe le plan de financement définitif pour débloquer la totalité des aides."},
+ {kind:'node',id:'demande_solde',phase:'207–210',title:"Demande de solde",delay:5,npc:'logiadapt',
+   msg:"On rassemble les pièces et on dépose la demande de solde."},
+ {kind:'node',id:'solde',phase:'215–220',title:"Obtenir le solde",delay:30,npc:'instructeur',wait:true,
+   msg:"Demande de solde validée. L'ANAH verse le solde de vos aides."},
+ {kind:'node',id:'cloture',phase:'230',title:"Dossier clôturé",delay:0,npc:'logiadapt',end:true,
+   msg:"Vos aides sont versées, vos travaux réalisés. Votre logement est adapté. Dossier clôturé — bravo !"},
+];
+
+/* ============================================================
+   AVATARS (SVG vue de dessus)
+   ============================================================ */
+function avatarSVG(look,sex,size){
+  size=size||78;
+  const s=look.skin, h=look.hair, c=look.cloth, ac=look.accColor;
+  let acc='';
+  if(look.acc==='scarf') acc=`<path d="M26 41 Q39 50 52 41 L52 47 Q39 56 26 47 Z" fill="${ac}"/>`;
+  if(look.acc==='glasses') acc=`<circle cx="33" cy="33" r="5" fill="none" stroke="${ac}" stroke-width="2"/><circle cx="45" cy="33" r="5" fill="none" stroke="${ac}" stroke-width="2"/><path d="M38 33 H40" stroke="${ac}" stroke-width="2"/>`;
+  if(look.acc==='cap') acc=`<path d="M22 30 Q39 14 56 30 L56 31 Q39 24 22 31 Z" fill="${ac}"/><path d="M52 30 H66 Q66 34 52 34 Z" fill="${ac}"/>`;
+  if(look.acc==='beret') acc=`<ellipse cx="39" cy="26" rx="19" ry="9" fill="${ac}"/><circle cx="39" cy="22" r="2.5" fill="${ac}"/>`;
+  // léger marqueur de "sens de marche" (le nez), pointe vers le bas
+  return `<svg width="${size}" height="${size}" viewBox="0 0 78 78" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="39" cy="70" rx="20" ry="6" fill="rgba(15,42,82,.10)"/>
+    <g class="legs">
+      <ellipse cx="32" cy="58" rx="6" ry="9" fill="${c}"/>
+      <ellipse cx="46" cy="58" rx="6" ry="9" fill="${c}"/>
+    </g>
+    <ellipse cx="39" cy="48" rx="20" ry="16" fill="${c}"/>
+    <circle cx="39" cy="35" r="17" fill="${h}"/>
+    <circle cx="39" cy="36" r="12.5" fill="${s}"/>
+    <circle cx="39" cy="41" r="2" fill="${s}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+    ${acc}
+  </svg>`;
+}
+const NPC={
+  logiadapt:{label:"Logiadapt'",color:"#0F2A52",accent:"#9FDDD0",icon:"L",
+    svg(z){z=z||60;return `<svg width="${z}" height="${z}" viewBox="0 0 78 78"><ellipse cx="39" cy="70" rx="18" ry="5" fill="rgba(15,42,82,.1)"/><ellipse cx="39" cy="48" rx="19" ry="15" fill="#0F2A52"/><circle cx="39" cy="34" r="15" fill="#0F2A52"/><circle cx="39" cy="35" r="10" fill="#F1C7A6"/><rect x="30" y="42" width="18" height="14" rx="4" fill="#9FDDD0"/><text x="39" y="53" font-family="Baloo 2,sans-serif" font-size="11" font-weight="800" fill="#0F2A52" text-anchor="middle">L</text></svg>`}},
+  ergo:{label:"Ergothérapeute",color:"#1FA98F",accent:"#9FDDD0",icon:"🩺",
+    svg(z){z=z||60;return `<svg width="${z}" height="${z}" viewBox="0 0 78 78"><ellipse cx="39" cy="70" rx="18" ry="5" fill="rgba(15,42,82,.1)"/><ellipse cx="39" cy="48" rx="19" ry="15" fill="#1FA98F"/><circle cx="39" cy="34" r="15" fill="#3a3f44"/><circle cx="39" cy="35" r="10" fill="#E5B48E"/><rect x="44" y="44" width="12" height="15" rx="2" fill="#fff" stroke="#1FA98F" stroke-width="2"/><path d="M46 48h8M46 52h8" stroke="#1FA98F" stroke-width="1.5"/></svg>`}},
+  artisan:{label:"Artisan",color:"#E6862C",accent:"#F2C94C",icon:"🔧",
+    svg(z){z=z||60;return `<svg width="${z}" height="${z}" viewBox="0 0 78 78"><ellipse cx="39" cy="70" rx="18" ry="5" fill="rgba(15,42,82,.1)"/><ellipse cx="39" cy="48" rx="19" ry="15" fill="#E6862C"/><circle cx="39" cy="34" r="15" fill="#5a4632"/><circle cx="39" cy="35" r="10" fill="#E5B48E"/><path d="M24 30 Q39 16 54 30 Z" fill="#F2C94C"/><rect x="22" y="29" width="34" height="4" rx="2" fill="#F2C94C"/></svg>`}},
+  instructeur:{label:"Instructeur ANAH",color:"#5C6B86",accent:"#B8C8DC",icon:"🏛️",
+    svg(z){z=z||60;return `<svg width="${z}" height="${z}" viewBox="0 0 78 78"><ellipse cx="39" cy="70" rx="18" ry="5" fill="rgba(15,42,82,.1)"/><ellipse cx="39" cy="48" rx="19" ry="15" fill="#5C6B86"/><circle cx="39" cy="34" r="15" fill="#2b3242"/><circle cx="39" cy="35" r="10" fill="#C98C63"/><rect x="42" y="44" width="14" height="11" rx="1.5" fill="#fff" stroke="#5C6B86" stroke-width="2"/><rect x="45" y="40" width="8" height="6" rx="1" fill="#E61A5C"/></svg>`}}
+};
+
+/* ============================================================
+   ÉTAT & SETUP DE L'ÉCRAN DE DÉPART
+   ============================================================ */
+const S={look:LOOKS[0], sex:'F', age:74, first:'', last:'', occ:OCCUPATIONS[0].v,
+         source:'Internet', dept:'06', works:[], monte:false};
+
+// avatars
+const avBox=document.getElementById('avatars');
+LOOKS.forEach((l,i)=>{
+  const b=document.createElement('button'); b.className='av'+(i===0?' sel':'');
+  b.innerHTML=avatarSVG(l,'F',72)+`<span>${l.name}</span><small>${l.sub}</small>`;
+  b.onclick=()=>{S.look=l;[...avBox.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');};
+  avBox.appendChild(b);
+});
+// sexe
+document.querySelectorAll('#sex button').forEach((b,i)=>{
+  if(b.dataset.v==='F')b.classList.add('on');
+  b.onclick=()=>{document.querySelectorAll('#sex button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.sex=b.dataset.v;};
+});
+// age
+const age=document.getElementById('age'),ageval=document.getElementById('ageval');
+age.oninput=()=>{S.age=+age.value;ageval.textContent=age.value+' ans';};
+// occupations
+const occSel=document.getElementById('occ');
+OCCUPATIONS.forEach(o=>{const op=document.createElement('option');op.value=o.v;op.textContent=o.v+(o.warn?'  ⚠️ vigilance':'');occSel.appendChild(op);});
+occSel.onchange=()=>S.occ=occSel.value;
+// source
+document.getElementById('source').onchange=e=>S.source=e.target.value;
+// départements (triés par numéro)
+const deptSel=document.getElementById('dept');
+Object.keys(DEPT).sort().forEach(k=>{const op=document.createElement('option');op.value=k;op.textContent=`${k} · ${DEPT[k].n} (≈ ${DEPT[k].m} mois)`;deptSel.appendChild(op);});
+deptSel.value='06'; deptSel.onchange=()=>S.dept=deptSel.value;
+// travaux
+const worksBox=document.getElementById('works');
+WORKS.forEach(w=>{
+  const b=document.createElement('button');b.className='chip'+(w.star?' star':'');b.textContent=w.v;
+  b.onclick=()=>{
+    b.classList.toggle('on');
+    if(b.classList.contains('on'))S.works.push(w.v); else S.works=S.works.filter(x=>x!==w.v);
+    S.monte=S.works.includes("Monte-escaliers");
+  };
+  worksBox.appendChild(b);
+});
+// identité
+document.getElementById('firstname').oninput=e=>S.first=e.target.value.trim();
+document.getElementById('lastname').oninput=e=>S.last=e.target.value.trim();
+
+document.getElementById('launch').onclick=()=>{
+  if(!S.first){err("Indiquez un prénom pour votre personnage.");return;}
+  if(S.works.length===0){err("Sélectionnez au moins un type de travaux.");return;}
+  startGame();
+};
+function err(m){document.getElementById('err').textContent=m;}
+
+/* ============================================================
+   MOTEUR DE JEU
+   ============================================================ */
+const board=document.getElementById('board');
+const world=document.getElementById('world');
+const mapEl=document.getElementById('map');
+const overlay=document.getElementById('overlay');
+const COL=240, LANE=180, MY=380; // géométrie (parcours gauche → droite)
+let WORLD_H=MY*2, WORLD_W=0;
+const revealedNPCs=new Set(); // acteurs externes déjà apparus sur la carte
+let positions={}, allEdges=[], edgeKey={};
+let walked=[], cur=0;          // cases déjà parcourues, index courant
+let elapsed=0;                 // jours écoulés
+let deptInfo=DEPT_FALLBACK;
+let cam={s:1,tx:0,ty:0}, target={s:1,tx:0,ty:0}, animating=false;
+let reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function startGame(){
+  deptInfo=DEPT[S.dept]||DEPT_FALLBACK;
+  layout();
+  drawBoard();
+  document.getElementById('start').style.display='none';
+  document.getElementById('game').style.display='flex';
+  // HUD identité
+  const civ=S.sex==='F'?'Mme':S.sex==='M'?'M.':'';
+  document.getElementById('hudname').textContent=`${civ} ${S.first} ${S.last}`.trim()+`, ${S.age} ans`;
+  document.getElementById('hudmeta').textContent=`${S.dept} · ${deptInfo.n} — ${S.occ}`;
+  walked=['start']; cur=0; elapsed=0;
+  placeHero(); updateHUD();
+  // démarrage : centrer + message d'accueil
+  fitTo(['start','point'], true);
+  setTimeout(()=>presentNode('start'),420);
+}
+
+/* ---- Calcul des positions de toutes les cases (lanes incluses) ---- */
+function layout(){
+  positions={}; allEdges=[]; let x=180;
+  let connectFrom=[]; // {id,fork,empty,y}
+  let lastCenter=null;
+  function edge(from,to,fork,bowY){allEdges.push({from,to,fork,bowY});}
+  STAGES.forEach(st=>{
+    if(st.kind==='node'){
+      positions[st.id]={x,y:MY,data:st};
+      if(connectFrom.length){connectFrom.forEach(f=>edge(f.id,st.id,f.fork,f.empty?f.y:undefined));}
+      else if(lastCenter)edge(lastCenter,st.id);
+      connectFrom=[]; lastCenter=st.id; x+=COL;
+    } else { // fork
+      const preX=x; let maxCols=1; const preNode=lastCenter;
+      st.options.forEach((opt,oi)=>{
+        const y = oi===0 ? MY-LANE : MY+LANE;
+        opt._y=y;
+        if(opt.nodes.length===0){ opt._empty=true; }
+        else{
+          let lx=preX, prev=preNode;
+          opt.nodes.forEach(n=>{
+            positions[n.id]={x:lx,y,data:n,fork:{id:st.id,key:opt.key}};
+            edge(prev,n.id,{id:st.id,key:opt.key});
+            prev=n.id; lx+=COL;
+          });
+          opt._exit=prev; maxCols=Math.max(maxCols,opt.nodes.length);
+        }
+      });
+      connectFrom=st.options.map(opt=> opt._empty
+        ? {id:preNode,fork:{id:st.id,key:opt.key},empty:true,y:opt._y}
+        : {id:opt._exit,fork:{id:st.id,key:opt.key}});
+      x=preX+maxCols*COL;
+    }
+  });
+  WORLD_W=x+160;
+  board.setAttribute('viewBox',`0 0 ${WORLD_W} ${WORLD_H}`);
+  board.setAttribute('width',WORLD_W); board.setAttribute('height',WORLD_H);
+  world.style.width=WORLD_W+'px'; world.style.height=WORLD_H+'px';
+  allEdges.forEach(e=>edgeKey[e.from+'>'+e.to]=e);
+}
+
+/* ---- Chemin actif connu (s'arrête à la 1ère intersection non décidée) ---- */
+function buildActive(){
+  const a=[];
+  for(const st of STAGES){
+    if(st.kind==='node'){ if(st.skipIf&&st.skipIf(S))continue; a.push(st.id); }
+    else{
+      const ch=S['choice_'+st.id];
+      if(!ch)break;
+      const opt=st.options.find(o=>o.key===ch);
+      opt.nodes.forEach(n=>a.push(n.id));
+    }
+  }
+  return a;
+}
+function stageOfFork(id){return STAGES.find(s=>s.kind==='fork'&&s.id===id);}
+// trouve la 1ère intersection non décidée placée juste après la case courante
+function pendingFork(afterId){
+  let seen=false;
+  for(const st of STAGES){
+    if(st.kind==='node'){ if(st.skipIf&&st.skipIf(S))continue; if(st.id===afterId)seen=true; else if(seen) return null; }
+    else { if(seen && !S['choice_'+st.id]) return st; if(seen) {/*décidée*/} }
+  }
+  return null;
+}
+
+/* ---- Géométrie de route (courbe douce entre 2 cases) ---- */
+function roadPath(from,to,bowY){
+  const a=positions[from],b=positions[to];
+  if(bowY!==undefined){
+    const mx=(a.x+b.x)/2;
+    return `M ${a.x} ${a.y} C ${mx-40} ${a.y}, ${mx-20} ${bowY}, ${mx} ${bowY} S ${mx+40} ${b.y}, ${b.x} ${b.y}`;
+  }
+  const dy=b.y-a.y, mx=(a.x+b.x)/2;
+  if(Math.abs(dy)<2) return `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+  return `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
+}
+function fmtDelay(d){
+  if(d==='anah'){const m=deptInfo.m;return m<1?Math.round(m*30)+' j':(m%1?m.toFixed(1):m)+' mois';}
+  if(d===0)return null;
+  if(d<7)return d+' j';
+  if(d<30)return Math.round(d/7)+' sem.';
+  const m=d/30; return (m%1?m.toFixed(1):m)+' mois';
+}
+function delayDays(st){return st.delay==='anah'?Math.round(deptInfo.m*30):st.delay;}
+
+/* ---- Dessin du plateau ---- */
+function drawBoard(){
+  const active=new Set(buildActive());
+  let svg='';
+  // décor : quelques arbres/maisons, répartis au-dessus et en dessous du parcours
+  const deco=[];
+  for(let xx=200,k=0; xx<WORLD_W-120; xx+=185,k++){
+    const top=k%2===0;
+    deco.push({x:xx+(k%3?14:0), y: top? MY-LANE-118 : MY+LANE+118, t:k%3});
+  }
+  deco.forEach(d=>{
+    if(d.y<50||d.y>WORLD_H-50)return;
+    if(d.t===0) svg+=`<g transform="translate(${d.x},${d.y})"><ellipse cx="0" cy="22" rx="20" ry="6" fill="rgba(15,42,82,.05)"/><rect x="-3" y="0" width="6" height="20" rx="2" fill="#B58B5A"/><circle cx="0" cy="-6" r="20" fill="#BCE3D2"/><circle cx="-10" cy="2" r="13" fill="#A9DCC6"/><circle cx="11" cy="2" r="13" fill="#A9DCC6"/></g>`;
+    else if(d.t===1) svg+=`<g transform="translate(${d.x},${d.y})"><ellipse cx="0" cy="26" rx="24" ry="6" fill="rgba(15,42,82,.05)"/><rect x="-18" y="-2" width="36" height="28" rx="4" fill="#fff" stroke="#B8C8DC" stroke-width="2.5"/><path d="M-22 -2 L0 -22 L22 -2 Z" fill="#B8C8DC"/><rect x="-6" y="10" width="12" height="16" rx="2" fill="#9FDDD0"/></g>`;
+    else svg+=`<g transform="translate(${d.x},${d.y})"><ellipse cx="0" cy="16" rx="14" ry="4" fill="rgba(15,42,82,.05)"/><circle cx="0" cy="0" r="14" fill="#CFE9DD"/><circle cx="-6" cy="4" r="9" fill="#BCE3D2"/></g>`;
+  });
+
+  // routes faibles (toutes les liaisons possibles)
+  allEdges.forEach(e=>{
+    const p=roadPath(e.from,e.to,e.bowY);
+    svg+=`<path d="${p}" fill="none" stroke="var(--road)" stroke-width="34" stroke-linecap="round" opacity=".5"/>`;
+  });
+  // routes actives (chemin connu) en gras
+  const act=buildActive();
+  for(let i=0;i<act.length-1;i++){
+    const e=edgeKey[act[i]+'>'+act[i+1]];
+    const p=roadPath(act[i],act[i+1],e?e.bowY:undefined);
+    svg+=`<path d="${p}" fill="none" stroke="var(--road)" stroke-width="36" stroke-linecap="round"/>`;
+    svg+=`<path d="${p}" fill="none" stroke="var(--road-line)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>`;
+    // étiquette délai
+    const a=positions[act[i]],b=positions[act[i+1]],st=positions[act[i+1]].data;
+    const lab=fmtDelay(st.delay);
+    if(lab){const lx=(a.x+b.x)/2,ly=(a.y+b.y)/2;
+      svg+=`<g transform="translate(${lx},${ly})"><rect x="-34" y="-13" width="68" height="26" rx="13" fill="#fff" stroke="var(--blue-grey)" stroke-width="2"/><text x="0" y="5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#5C6B86">⏱ ${lab}</text></g>`;
+    }
+  }
+
+  // panneaux d'intersection (signpost) au point pré-fork
+  STAGES.filter(s=>s.kind==='fork').forEach(f=>{
+    // pré-node = case juste avant
+    const idx=STAGES.indexOf(f); let pre=null;
+    for(let i=idx-1;i>=0;i--){if(STAGES[i].kind==='node'&&!(STAGES[i].skipIf&&STAGES[i].skipIf(S))){pre=STAGES[i].id;break;}}
+    if(!pre||!positions[pre])return;
+    const a=positions[pre];
+    svg+=`<g transform="translate(${a.x+60},${a.y-46})"><rect x="-2" y="0" width="4" height="34" fill="#B58B5A"/><rect x="-20" y="-12" width="40" height="16" rx="3" fill="var(--rasp)"/><text x="0" y="0" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#fff" dy="0">⌥</text></g>`;
+  });
+
+  // cases (toutes), style carton
+  Object.entries(positions).forEach(([id,p])=>{
+    const st=p.data, isActive=active.has(id), skipped=st.skipIf&&st.skipIf(S);
+    const npc=NPC[st.npc];
+    const w=176,h=64;
+    const cardFill= skipped?'#F4F4F0' : '#ffffff';
+    const stroke= skipped?'var(--grey-pale)': (isActive?'var(--navy)':'var(--blue-grey)');
+    const op= isActive?1:(skipped?.55:.7);
+    svg+=`<g transform="translate(${p.x},${p.y})" opacity="${op}" data-node="${id}">`;
+    // ombre carton
+    svg+=`<rect x="${-w/2}" y="${-h/2+5}" width="${w}" height="${h}" rx="16" fill="rgba(15,42,82,.13)"/>`;
+    svg+=`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="16" fill="${cardFill}" stroke="${stroke}" stroke-width="${isActive?3:2}" ${skipped?'stroke-dasharray="5 5"':''}/>`;
+    // pastille phase
+    svg+=`<rect x="${-w/2+8}" y="${-h/2+8}" width="46" height="18" rx="9" fill="${isActive?'var(--mint)':'var(--grey-pale)'}"/><text x="${-w/2+31}" y="${-h/2+21}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="var(--navy)">${st.phase}</text>`;
+    // titre
+    const title=st.title.length>22?st.title.slice(0,21)+'…':st.title;
+    svg+=`<text x="${-w/2+12}" y="${8}" font-family="Baloo 2,sans-serif" font-weight="700" font-size="13.5" fill="var(--navy)">${esc(title)}</text>`;
+    if(skipped) svg+=`<text x="${-w/2+12}" y="${24}" font-family="Nunito,sans-serif" font-weight="800" font-size="9.5" fill="#B8860B">RACCOURCI</text>`;
+    // pictos
+    if(st.sign) svg+=`<text x="${w/2-14}" y="${-h/2+22}" font-size="14">✍️</text>`;
+    if(st.wait) svg+=`<text x="${w/2-14}" y="${-h/2+22}" font-size="14">⏳</text>`;
+    if(st.happy||st.end) svg+=`<text x="${w/2-14}" y="${-h/2+22}" font-size="14">🎉</text>`;
+    // Acteur externe (ergo / artisan / instructeur) : apparaît sur la carte quand il intervient
+    if(npc && st.npc!=='logiadapt'){
+      const shown=revealedNPCs.has(id);
+      svg+=`<g transform="translate(${-w/2-44},-6)"><g class="npc-fig" id="npc-${id}" style="opacity:${shown?1:0}">${npc.svg(54)}</g></g>`;
+    }
+    svg+=`</g>`;
+  });
+
+  // héros (par dessus)
+  svg+=`<g id="hero"></g>`;
+  board.innerHTML=svg;
+  document.getElementById('hero').innerHTML=avatarSVG(S.look,S.sex,64);
+  placeHero();
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function placeHero(){
+  const hero=document.getElementById('hero'); if(!hero)return;
+  const id=walked[cur], p=positions[id]; if(!p)return;
+  hero.setAttribute('transform',`translate(${p.x+50},${p.y-2})`);
+}
+
+/* ---- Caméra (rAF lerp pour bulles synchronisées) ---- */
+function viewport(){return {w:mapEl.clientWidth,h:mapEl.clientHeight};}
+function centerOn(id,scale){
+  const p=positions[id]; const v=viewport();
+  const s=scale||target.s;
+  target={s, tx:v.w/2-p.x*s, ty:v.h/2-(p.y)*s};
+  startAnim();
+}
+function fitTo(ids,instant){
+  const v=viewport();
+  let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  const list=ids||Object.keys(positions);
+  list.forEach(id=>{const p=positions[id];if(!p)return;minx=Math.min(minx,p.x-120);maxx=Math.max(maxx,p.x+120);miny=Math.min(miny,p.y-90);maxy=Math.max(maxy,p.y+90);});
+  const s=Math.min(v.w/(maxx-minx),v.h/(maxy-miny),1.1);
+  target={s, tx:v.w/2-(minx+maxx)/2*s, ty:v.h/2-(miny+maxy)/2*s};
+  if(instant){cam={...target};applyCam();} else startAnim();
+}
+function applyCam(){
+  world.style.transform=`translate(${cam.tx}px,${cam.ty}px) scale(${cam.s})`;
+  repositionBubbles();
+}
+function startAnim(){ if(reduceMotion){cam={...target};applyCam();return;} if(!animating){animating=true;requestAnimationFrame(animLoop);} }
+function animLoop(){
+  const k=.18;
+  cam.s+=(target.s-cam.s)*k; cam.tx+=(target.tx-cam.tx)*k; cam.ty+=(target.ty-cam.ty)*k;
+  applyCam();
+  if(Math.abs(target.s-cam.s)+Math.abs(target.tx-cam.tx)+Math.abs(target.ty-cam.ty)>0.6){requestAnimationFrame(animLoop);}
+  else{cam={...target};applyCam();animating=false;}
+}
+function project(wx,wy){return {x:cam.tx+wx*cam.s, y:cam.ty+wy*cam.s};}
+
+/* ---- Bulles (overlay HTML positionné en coordonnées écran) ---- */
+let openBubbles=[]; // {el, wx, wy, anchor}
+function clearBubbles(){openBubbles.forEach(b=>b.el.remove());openBubbles=[];}
+function repositionBubbles(){
+  openBubbles.forEach(b=>{
+    const s=project(b.wx,b.wy);
+    b.el.style.left=s.x+'px'; b.el.style.top=s.y+'px';
+  });
+}
+function makeBubble(opts){
+  // opts: {wx,wy, side:'top'|'bottom', kind:'ask'|'me', npc, html}
+  const el=document.createElement('div');
+  el.className='bubble '+(opts.kind||'ask');
+  const npc=opts.npc?NPC[opts.npc]:null;
+  const tag = opts.kind==='me'
+    ? `<div class="tag"><span class="dot" style="background:var(--rasp)">🙂</span>${esc(S.first||'Vous')}</div>`
+    : (npc?`<div class="tag"><span class="dot" style="background:${npc.color}">${npc.icon}</span>${npc.label}</div>`:'');
+  el.innerHTML=`<div class="box">${tag}${opts.html}<span class="tail"></span></div>`;
+  overlay.appendChild(el);
+  // positionnement : on ancre la bulle au-dessus (npc) ou en dessous (me) du point
+  const tail=el.querySelector('.tail');
+  requestAnimationFrame(()=>{
+    const r=el.getBoundingClientRect();
+    if(opts.side==='bottom'){ el.style.transform=`translate(-50%, 14px)`; tail.style.top='-9px'; tail.style.left='50%'; tail.style.marginLeft='-9px'; tail.style.transform='rotate(225deg)';}
+    else { el.style.transform=`translate(-50%, calc(-100% - 14px))`; tail.style.bottom='-9px'; tail.style.left='50%'; tail.style.marginLeft='-9px';}
+  });
+  const b={el,wx:opts.wx,wy:opts.wy};
+  openBubbles.push(b); repositionBubbles();
+  return el;
+}
+
+/* ---- Présenter une case (message NPC) ---- */
+function revealNPC(id){
+  const pos=positions[id]; if(!pos)return;
+  const st=pos.data;
+  if(!st.npc||st.npc==='logiadapt')return;
+  const el=document.getElementById('npc-'+id); if(!el)return;
+  const first=!revealedNPCs.has(id);
+  revealedNPCs.add(id);
+  el.style.opacity=1;
+  if(first&&!reduceMotion){
+    el.classList.remove('arrive'); void el.getBoundingClientRect(); // reflow pour rejouer
+    el.classList.add('arrive');
+  }
+}
+function presentNode(id){
+  clearBubbles();
+  revealNPC(id);
+  const p=positions[id], st=p.data; if(!st.msg && !st.exigeant)return;
+  let msg=st.msg||'';
+  // notes contextuelles
+  if(st.id==='anah'){
+    msg+=` Délai estimé dans le ${S.dept} (${deptInfo.n}) : ≈ ${deptInfo.m} mois.`;
+  }
+  // bulle NPC (au-dessus, côté NPC à gauche)
+  makeBubble({wx:p.x-30,wy:p.y-34,side:'top',kind:'ask',npc:st.npc,html:`<div>${esc(msg)}</div><div class="cont"><button onclick="advance()">Continuer ▶</button></div>`});
+  // alerte instructeur exigeant
+  if(st.exigeant && deptInfo.e>=2){
+    const lvl=deptInfo.e===3?"« irréprochable » ‼️":"« carré » 🟡";
+    setTimeout(()=>makeBubble({wx:p.x+30,wy:p.y+40,side:'bottom',kind:'me',npc:null,
+      html:`<div><b>Instructeur exigeant.</b> Dans le ${S.dept}, l'instructeur attend un dossier ${lvl}. On redouble de vigilance (phase 130).</div>`}),300);
+  }
+}
+
+/* ---- Avancer / reculer ---- */
+function advance(){
+  // si on est revenu en arrière, on ré-avance sur le chemin déjà parcouru
+  if(cur<walked.length-1){ cur++; afterMove(); return; }
+  const curId=walked[cur];
+  // intersection en attente ?
+  const fork=pendingFork(curId);
+  if(fork){ askFork(fork); return; }
+  // sinon : prochaine case du chemin actif
+  const act=buildActive();
+  const i=act.indexOf(curId);
+  if(i<0||i>=act.length-1){ return; } // fin connue
+  const nextId=act[i+1];
+  walked.push(nextId); cur++;
+  elapsed+=delayDays(positions[nextId].data);
+  afterMove(true);
+}
+function back(){ if(cur>0){cur--; afterMove();} }
+function afterMove(isNew){
+  placeHero();
+  centerOn(walked[cur]);
+  updateHUD();
+  const st=positions[walked[cur]].data;
+  if(isNew && st.end){ setTimeout(()=>endGame('success'),700); return; }
+  presentNode(walked[cur]);
+  // boutons
+  document.getElementById('prev').disabled = cur===0;
+}
+
+/* ---- Question d'intersection ---- */
+function askFork(fork){
+  clearBubbles();
+  const curId=walked[cur], p=positions[curId];
+  const sug = fork.suggest?fork.suggest(S):null;
+  // bulle Logiadapt (question)
+  let ans=fork.options.map(o=>{
+    const isS=sug===o.key;
+    return `<button onclick="chooseFork('${fork.id}','${o.key}')">${esc(o.label)}${isS?`<span class="sug">conseillé</span>`:''}<span class="br">→ ${esc(o.branch)}</span></button>`;
+  }).join('');
+  makeBubble({wx:p.x-30,wy:p.y-34,side:'top',kind:'ask',npc:fork.npc,
+    html:`<div>${esc(fork.question)}</div>${fork.suggestNote?`<div style="font-weight:600;font-size:12px;color:var(--muted);margin-top:6px">${esc(fork.suggestNote)}</div>`:''}`});
+  // bulle réponse (côté personnage)
+  setTimeout(()=>makeBubble({wx:p.x+30,wy:p.y+40,side:'bottom',kind:'me',
+    html:`<div style="font-size:13px;color:var(--muted);font-weight:700;margin-bottom:2px">Votre réponse :</div><div class="answers">${ans}</div>`}),260);
+  // on dézoome un peu pour voir la bifurcation
+  centerOn(curId, Math.min(target.s,.82));
+}
+function chooseFork(forkId,key){
+  S['choice_'+forkId]=key;
+  clearBubbles();
+  drawBoard();           // recalcule la route active (la bifurcation se trace)
+  toast("Chemin choisi : "+stageOfFork(forkId).options.find(o=>o.key===key).branch);
+  // avance immédiatement sur la branche
+  setTimeout(()=>advance(),350);
+}
+
+/* ---- HUD / progression ---- */
+function updateHUD(){
+  document.getElementById('hudtime').textContent=fmtTotal(elapsed);
+  const act=buildActive();
+  const total=act.length, done=Math.min(walked.length,total);
+  const pct=Math.round(done/STAGES.filter(s=>s.kind==='node'&&!(s.skipIf&&s.skipIf(S))).length*100);
+  const cap=Math.min(pct,100);
+  document.getElementById('progfill').style.width=cap+'%';
+  document.getElementById('progtxt').textContent=cap+'%';
+}
+function fmtTotal(d){
+  if(d<7)return d+' j';
+  if(d<60)return Math.round(d/7)+' sem.';
+  const m=d/30; return (m%1?m.toFixed(1):m)+' mois';
+}
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* ---- Fin de partie ---- */
+function endGame(kind){
+  clearBubbles();
+  const sheet=document.getElementById('end-sheet');
+  const choices=[];
+  if(S.choice_forkA) choices.push(stageOfFork('forkA').options.find(o=>o.key===S.choice_forkA).branch);
+  if(S.choice_forkC) choices.push(S.choice_forkC==='yes'?'Devis déjà fourni':"Recherche d'artisan");
+  if(S.monte) choices.push('Raccourci monte-escaliers');
+  if(deptInfo.e>=2) choices.push('Instructeur exigeant');
+  if(S.choice_forkE==='no') choices.push("Demande d'avance");
+  if(kind==='success'){
+    sheet.innerHTML=`<div class="emoji">🎉</div><h2>Dossier clôturé !</h2>
+      <p>${esc(S.first)} a son logement adapté et ses aides versées.</p>
+      <div class="stats">
+        <div class="stat"><b>${fmtTotal(elapsed)}</b><small>durée totale</small></div>
+        <div class="stat"><b>${walked.length}</b><small>étapes vécues</small></div>
+        <div class="stat"><b>${S.dept}</b><small>département</small></div>
+      </div>
+      <p style="font-size:13px">Péripéties : ${choices.length?choices.map(esc).join(' · '):'parcours standard'}</p>
+      <div class="actions"><button class="b-rasp" onclick="location.reload()">↺ Nouveau dossier</button></div>`;
+  } else {
+    sheet.innerHTML=`<div class="emoji">🚪</div><h2>Dossier churné</h2>
+      <p>${esc(S.first)} a interrompu son projet (phases 235 → 240). Le dossier est clôturé sans travaux.</p>
+      <div class="stats"><div class="stat"><b>${fmtTotal(elapsed)}</b><small>avant abandon</small></div><div class="stat"><b>${walked.length}</b><small>étapes</small></div></div>
+      <div class="actions"><button class="b-navy" onclick="location.reload()">↺ Nouveau dossier</button></div>`;
+  }
+  document.getElementById('m-end').classList.add('show');
+}
+
+/* ============================================================
+   CONTRÔLES
+   ============================================================ */
+document.getElementById('next').onclick=advance;
+document.getElementById('prev').onclick=back;
+window.addEventListener('keydown',e=>{
+  if(document.getElementById('game').style.display==='none')return;
+  if(e.key==='ArrowRight'){advance();} if(e.key==='ArrowLeft'){back();}
+  if(e.key==='+'){zoom(1.2);} if(e.key==='-'){zoom(1/1.2);}
+});
+function zoom(f){ target.s=Math.max(.35,Math.min(1.8,target.s*f)); centerOn(walked[cur],target.s); }
+document.getElementById('zin').onclick=()=>zoom(1.25);
+document.getElementById('zout').onclick=()=>zoom(1/1.25);
+document.getElementById('zfit').onclick=()=>fitTo();
+
+// pause / menu / churn
+const show=id=>document.getElementById(id).classList.add('show');
+const hide=id=>document.getElementById(id).classList.remove('show');
+document.getElementById('btn-pause').onclick=()=>show('m-pause');
+document.getElementById('resume').onclick=()=>{hide('m-pause');toast('Dossier repris (phase 252)');};
+document.getElementById('btn-menu').onclick=()=>show('m-menu');
+document.getElementById('mm-close').onclick=()=>hide('m-menu');
+document.getElementById('mm-fit').onclick=()=>{hide('m-menu');fitTo();};
+document.getElementById('mm-pause').onclick=()=>{hide('m-menu');show('m-pause');};
+document.getElementById('mm-churn').onclick=()=>{hide('m-menu');show('m-churn');};
+document.getElementById('mm-restart').onclick=()=>location.reload();
+document.getElementById('churn-no').onclick=()=>hide('m-churn');
+document.getElementById('churn-yes').onclick=()=>{hide('m-churn');endGame('churn');};
+
+// drag pour déplacer la carte
+let dragging=false,dsx,dsy,dtx,dty;
+mapEl.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.bubble')||e.target.closest('.hud')||e.target.closest('.controls')||e.target.closest('.zoomcol')||e.target.closest('.progwrap'))return;
+  dragging=true;mapEl.classList.add('drag');dsx=e.clientX;dsy=e.clientY;dtx=target.tx;dty=target.ty;mapEl.setPointerCapture(e.pointerId);
+});
+mapEl.addEventListener('pointermove',e=>{ if(!dragging)return; target.tx=dtx+(e.clientX-dsx);target.ty=dty+(e.clientY-dsy);cam.tx=target.tx;cam.ty=target.ty;applyCam();});
+mapEl.addEventListener('pointerup',e=>{dragging=false;mapEl.classList.remove('drag');});
+mapEl.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.08:1/1.08);},{passive:false});
+window.addEventListener('resize',()=>{centerOn(walked[cur]);});
+</script>
+</body>
+</html>
